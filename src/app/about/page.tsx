@@ -131,15 +131,6 @@ export default function OurStoryPage() {
               harmony with nature, with no synthetic chemicals.
             </p>
           </div>
-          <div className={styles.sustainPhoto}>
-            <Image
-              src="/images/about-soil-compost-making.jpeg"
-              alt="A farmer pouring a bucket of compost over a heap of cut grass and crop residue"
-              fill
-              sizes="(max-width: 1200px) 90vw, 1100px"
-              style={{ objectFit: "cover", objectPosition: "50% 0%" }}
-            />
-          </div>
           <div className={styles.purposeGrid}>
             <div className={styles.purposeItem}>
               <h3 className={styles.purposeTitle}>Our mission</h3>

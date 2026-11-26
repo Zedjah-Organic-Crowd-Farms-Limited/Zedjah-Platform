@@ -11,7 +11,7 @@
   display: flex;
   align-items: flex-end;
   min-height: calc(100svh - var(--nav-height));
-  background: url('/images/services-hero-organic-fertilizer.jpeg') center / cover no-repeat;
+  background: url('/images/services-hero-kale-farm.jpeg') center 38% / cover no-repeat;
   color: var(--color-text-inverse);
 }
 

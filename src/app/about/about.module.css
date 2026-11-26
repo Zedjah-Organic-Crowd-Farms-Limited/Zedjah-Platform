@@ -241,14 +241,6 @@
   color: var(--color-text-inverse);
 }
 
-.sustainPhoto {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  margin-bottom: var(--space-4xl);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-}
-
 /* ─── Values ─── */
 .values {
   background: var(--color-surface-light);

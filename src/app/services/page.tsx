@@ -78,8 +78,8 @@ const SERVICES = [
     title: "Crop management services",
     slug: "crop-disease",
     includes: ["Pruning", "Spraying", "Farm Designing", "Compost Manure"],
-    image: "/images/about-soil-compost-making.jpeg",
-    alt: "A farmer making compost from cut grass and crop residue",
+    image: "/images/services-crop-management-tomatoes.jpeg",
+    alt: "A farmer inspecting tomatoes on the vine for pests and disease",
     description:
       "Don't let pests and diseases steal your harvest. We help you spot problems early, prevent outbreaks, and treat them safely, keeping your crops healthy from seed to storage without harming your soil or health.",
     rateLabel: "Crop management and production",
@@ -122,13 +122,6 @@ export default function ServicesPage() {
           <h1 className={styles.pageTitle}>
             End-to-end agricultural support for every farmer
           </h1>
-          <p className={styles.pageSubtitle}>
-            From soil to market, we provide comprehensive solutions to help you
-            grow, sustain, and profit.
-          </p>
-          <a href="#services-list" className="btn btn-accent" id="services-hero-cta">
-            See the services
-          </a>
         </div>
       </section>
 
