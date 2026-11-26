@@ -229,6 +229,12 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.shelfCardMarkPhoto {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
 .shelfCardMark span {
   max-width: 14ch;
   text-align: center;
@@ -381,6 +387,20 @@
   padding-block: var(--space-5xl);
 }
 
+.ctaLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4xl);
+  align-items: center;
+}
+
+.ctaPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
 .ctaInner {
   display: flex;
   flex-direction: column;
@@ -420,6 +440,11 @@
 
 /* ─── Responsive ─── */
 @media (max-width: 960px) {
+
+  .ctaLayout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
 
   .shelfHead,
   .shelfGrid {

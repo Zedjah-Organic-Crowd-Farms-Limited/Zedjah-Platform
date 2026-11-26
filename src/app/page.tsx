@@ -68,8 +68,21 @@ export default function Home() {
                 id={`shelf-${p.id}`}
                 data-tone={p.tone}
               >
-                <div className={styles.shelfCardMark} aria-hidden="true">
-                  <span>{p.name}</span>
+                <div
+                  className={`${styles.shelfCardMark} ${p.image ? styles.shelfCardMarkPhoto : ""}`}
+                  aria-hidden="true"
+                >
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 22vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <span>{p.name}</span>
+                  )}
                 </div>
                 <div className={styles.shelfCardBody}>
                   <h3 className={styles.shelfCardTitle}>{p.name}</h3>
@@ -126,8 +139,8 @@ export default function Home() {
             <div className={styles.marketplaceImageContainer}>
               <div className={styles.marketplaceImageWrapper}>
                 <Image
-                  src="/images/marketplace-box.png"
-                  alt="Fresh organic farm box with vegetables and fruits"
+                  src="/images/home-marketplace-organic-garden.jpeg"
+                  alt="Chard, kale and marigolds growing in an organic raised bed"
                   width={600}
                   height={500}
                   className={styles.marketImg}
@@ -140,7 +153,7 @@ export default function Home() {
 
       {/* ─── CTA Banner ─── */}
       <section className={styles.ctaBanner} id="cta-banner">
-        <div className="container">
+        <div className={`container ${styles.ctaLayout}`}>
           <div className={styles.ctaInner}>
             <h2 className={styles.ctaTitle}>Ready to grow with us?</h2>
             <p className={styles.ctaSubtitle}>
@@ -154,6 +167,15 @@ export default function Home() {
                 View Services <ArrowRight size={16} />
               </a>
             </div>
+          </div>
+          <div className={styles.ctaPhoto}>
+            <Image
+              src="/images/home-cta-peanut-harvest.jpeg"
+              alt="Hands pulling a groundnut plant from the soil at harvest"
+              fill
+              sizes="(max-width: 960px) 90vw, 560px"
+              style={{ objectFit: "cover" }}
+            />
           </div>
         </div>
       </section>
