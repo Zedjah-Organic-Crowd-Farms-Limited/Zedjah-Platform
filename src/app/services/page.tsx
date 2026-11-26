@@ -16,8 +16,8 @@ const SERVICES = [
     title: "Farm management services",
     slug: "farm-management",
     includes: ["Farm assessments", "Customized action plan", "Agribusiness consulting", "Farm designing"],
-    image: "/images/farm_system_management_1779118365872.png",
-    alt: "Farm system management and organization",
+    image: "/images/services-card-farm-management-aerial.png",
+    alt: "Aerial view of an organic farm with greenhouse and tidy crop beds",
     description:
       "We help you run your farm like a thriving business. From planning and daily operations to record-keeping and productivity, we walk with you to make every acre more efficient, profitable, and sustainable.",
     rateLabel: "Farm assessment and planning",
@@ -29,8 +29,8 @@ const SERVICES = [
     title: "Soil health management services",
     slug: "soil-health",
     includes: ["Soil Testing", "Soil Analysis", "Plan and Soil Nutrition", "Soil Sampling", "Soil Liming"],
-    image: "/images/soil_management_1779118410388.png",
-    alt: "Soil health testing and management",
+    image: "/images/services-soil-health-seedling-hands.jpeg",
+    alt: "Hands holding fresh soil with young seedlings growing out of it",
     description:
       "Healthy soil, healthy harvest. We test, restore, and enrich your soil so it feeds your crops naturally. Say goodbye to guesswork and hello to stronger roots, better yields, and a farm that gets better every season.",
     rateLabel: "Crop management and production, with soil fertility and nutrition",
@@ -55,8 +55,8 @@ const SERVICES = [
     title: "Agribusiness consultation services",
     slug: "agribusiness",
     includes: ["Digital Farm Produce Marketing", "Agritech Solutions"],
-    image: "/images/financial_literacy_1779118571197.png",
-    alt: "Agribusiness planning and budgeting",
+    image: "/images/services-agribusiness-farmer-phone.jpeg",
+    alt: "A farmer checking market prices on her phone in a maize field",
     description:
       "Farming is business, and we help you treat it like one. We help you plan, budget, add value, and scale, turning your hard work in the field into real income and long-term growth.",
     rateLabel: "Agronomic and technical support, with a business plan and market research",
@@ -67,8 +67,8 @@ const SERVICES = [
     tone: "mint",
     title: "Market linkage",
     slug: "market-linkage",
-    image: "/images/service-market.png",
-    alt: "Farm produce ready for market",
+    image: "/images/services-market-linkage-vendors.jpeg",
+    alt: "Vendors and shoppers trading fresh produce at a market",
     description:
       "You grow it, we help you sell it. We connect you to reliable buyers, fair prices, and markets that value your produce, so your harvest never goes to waste and your effort always pays.",
     rateLabel: "Custom packages and retainers",
@@ -78,8 +78,8 @@ const SERVICES = [
     title: "Crop management services",
     slug: "crop-disease",
     includes: ["Pruning", "Spraying", "Farm Designing", "Compost Manure"],
-    image: "/images/agro_ecology_1779118707372.png",
-    alt: "Healthy crops managed against pests and disease",
+    image: "/images/about-soil-compost-making.jpeg",
+    alt: "A farmer making compost from cut grass and crop residue",
     description:
       "Don't let pests and diseases steal your harvest. We help you spot problems early, prevent outbreaks, and treat them safely, keeping your crops healthy from seed to storage without harming your soil or health.",
     rateLabel: "Crop management and production",
@@ -103,6 +103,8 @@ const CLOSE = {
   title: "Where every farm starts",
   description:
     "A first conversation to assess your farm and outline a strategy, then training that puts the knowledge in your hands.",
+  image: "/images/services-close-farmer-training.png",
+  alt: "Farmers sitting in a circle for an outdoor training session",
   rows: [
     { name: "Initial consultation, 1 to 2 hours", amount: "KES 1,000 – 2,500", unit: "per hour" },
     { name: "Training and extension services", amount: "KES 2,500 – 5,000", unit: "per workshop or training" },

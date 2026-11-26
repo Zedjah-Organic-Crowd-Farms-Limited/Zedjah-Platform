@@ -24,6 +24,8 @@ export interface DeckClose {
   rows: { name: string; amount: string; unit: string }[];
   deposit: { amount: string; text: string };
   terms: string;
+  image?: string;
+  alt?: string;
 }
 
 /* Full-screen cards: each one slides up over the last as you scroll. */
@@ -174,6 +176,17 @@ export default function ServicesDeck({
             style={{ zIndex: services.length + 1 }}
           >
             <div className={styles.cardBody}>
+              {close.image && (
+                <div className={styles.closePhoto}>
+                  <Image
+                    src={close.image}
+                    alt={close.alt ?? ""}
+                    fill
+                    sizes="(max-width: 960px) 90vw, 40vw"
+                    style={{ objectFit: "cover" }}
+                  />
+                </div>
+              )}
               <h3 className={styles.cardTitle}>{close.title}</h3>
               <p className={`${styles.cardDesc} ${styles.cardDescLead}`}>{close.description}</p>
               <p className={styles.terms}>{close.terms}</p>

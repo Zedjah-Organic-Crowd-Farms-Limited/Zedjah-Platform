@@ -11,7 +11,7 @@
   display: flex;
   align-items: flex-end;
   min-height: calc(100svh - var(--nav-height));
-  background: url('/images/services-hero-bg.png') center / cover no-repeat;
+  background: url('/images/services-hero-organic-fertilizer.jpeg') center / cover no-repeat;
   color: var(--color-text-inverse);
 }
 
@@ -265,6 +265,14 @@
 }
 
 /* Closing card */
+.closePhoto {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
 .cardClose {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
