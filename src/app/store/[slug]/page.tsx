@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Globe } from "lucide-react";
@@ -47,11 +48,21 @@ export default async function ProductPage({ params }: Props) {
 
           <div className={styles.productGrid}>
             <figure
-              className={styles.productFigure}
+              className={`${styles.productFigure} ${product.image ? styles.productFigurePhoto : ""}`}
               data-tone={product.tone}
               aria-hidden="true"
             >
-              <span className={styles.productMark}>{product.name}</span>
+              {product.image ? (
+                <Image
+                  src={product.image}
+                  alt=""
+                  fill
+                  sizes="(max-width: 960px) 90vw, 560px"
+                  style={{ objectFit: "cover" }}
+                />
+              ) : (
+                <span className={styles.productMark}>{product.name}</span>
+              )}
             </figure>
 
             <div className={styles.productInfo}>
@@ -167,8 +178,22 @@ export default async function ProductPage({ params }: Props) {
                   className={styles.relatedCard}
                   id={`related-${r.id}`}
                 >
-                  <div className={styles.cardMedia} data-tone={r.tone} aria-hidden="true">
-                    <span className={styles.cardMark}>{r.name}</span>
+                  <div
+                    className={`${styles.cardMedia} ${r.image ? styles.cardMediaPhoto : ""}`}
+                    data-tone={r.tone}
+                    aria-hidden="true"
+                  >
+                    {r.image ? (
+                      <Image
+                        src={r.image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 90vw, 30vw"
+                        style={{ objectFit: "cover" }}
+                      />
+                    ) : (
+                      <span className={styles.cardMark}>{r.name}</span>
+                    )}
                   </div>
                   <div className={styles.cardBody}>
                     <h3 className={styles.cardTitle}>{r.name}</h3>

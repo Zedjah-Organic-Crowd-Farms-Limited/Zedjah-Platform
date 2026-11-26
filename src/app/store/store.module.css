@@ -10,7 +10,9 @@
   display: flex;
   align-items: flex-end;
   min-height: 60svh;
-  background: var(--color-surface-dark);
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--color-surface-dark) 88%, transparent) 0%, color-mix(in srgb, var(--color-surface-dark) 55%, transparent) 100%),
+    url('/images/marketplace-box.png') center / cover no-repeat;
   color: var(--color-text-inverse);
 }
 
@@ -315,6 +317,11 @@
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--color-surface-warm) 60%, transparent) 0%, var(--color-surface-warm) 100%);
   border-bottom: 1px solid var(--color-border);
+}
+
+.cardMediaPhoto {
+  padding: 0;
+  overflow: hidden;
 }
 
 .cardMark {
@@ -669,6 +676,11 @@
 .productFigure[data-tone="warm"]  { --fig-ink: var(--color-text-accent); }
 .productFigure[data-tone="mint"]  { --fig-ink: var(--color-primary); }
 .productFigure[data-tone="cream"] { --fig-ink: var(--color-primary); }
+
+.productFigurePhoto {
+  padding: 0;
+  overflow: hidden;
+}
 
 .productMark {
   font-family: var(--font-heading);

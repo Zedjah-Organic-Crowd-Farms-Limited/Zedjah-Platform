@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { ArrowRight, SlidersHorizontal, X } from "lucide-react";
 import styles from "./store.module.css";
 
@@ -147,8 +148,21 @@ export default function ShopCatalog({
                 id={`product-${p.id}`}
                 data-tone={p.tone}
               >
-                <div className={styles.cardMedia} aria-hidden="true">
-                  <span className={styles.cardMark}>{p.name}</span>
+                <div
+                  className={`${styles.cardMedia} ${p.image ? styles.cardMediaPhoto : ""}`}
+                  aria-hidden="true"
+                >
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 90vw, (max-width: 1100px) 45vw, 22vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <span className={styles.cardMark}>{p.name}</span>
+                  )}
                 </div>
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>{p.name}</h3>
