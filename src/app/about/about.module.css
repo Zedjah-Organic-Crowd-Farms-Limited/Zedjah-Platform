@@ -10,7 +10,7 @@
   display: flex;
   align-items: flex-end;
   min-height: calc(100svh - var(--nav-height));
-  background: url('/images/about-hero-bg.png') center / cover no-repeat;
+  background: url('/images/about-hero-woman-maize-bean-rows.jpeg') center 6% / cover no-repeat;
   color: var(--color-text-inverse);
 }
 
@@ -239,6 +239,14 @@
   max-width: 52ch;
   font-size: var(--text-lg);
   color: var(--color-text-inverse);
+}
+
+.sustainPhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--space-4xl);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
 }
 
 /* ─── Values ─── */

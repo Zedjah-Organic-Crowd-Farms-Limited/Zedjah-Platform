@@ -111,11 +111,11 @@ export default function OurStoryPage() {
         </div>
         <div className={styles.wide} id="homestead">
           <Image
-            src="/images/story-homestead.png"
-            alt="An organic farm homestead surrounded by lush crops"
+            src="/images/about-community-field-consultation.jpeg"
+            alt="Zedjah advisors and a farmer talking through the crop in a maize field"
             fill
             sizes="100vw"
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "cover", objectPosition: "50% 5%" }}
           />
         </div>
       </section>
@@ -130,6 +130,15 @@ export default function OurStoryPage() {
               agroecology, organic inputs and sustainable practices that work in
               harmony with nature, with no synthetic chemicals.
             </p>
+          </div>
+          <div className={styles.sustainPhoto}>
+            <Image
+              src="/images/about-soil-compost-making.jpeg"
+              alt="A farmer pouring a bucket of compost over a heap of cut grass and crop residue"
+              fill
+              sizes="(max-width: 1200px) 90vw, 1100px"
+              style={{ objectFit: "cover", objectPosition: "50% 0%" }}
+            />
           </div>
           <div className={styles.purposeGrid}>
             <div className={styles.purposeItem}>
