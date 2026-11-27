@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   min-height: calc(100svh - var(--nav-height));
-  background: url('/images/hero-farmland-green.png') center / cover no-repeat;
+  background: url('/images/landingHero.jpeg') center / cover no-repeat;
   color: var(--color-text-inverse);
 }
 

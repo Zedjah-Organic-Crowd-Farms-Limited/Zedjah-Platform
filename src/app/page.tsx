@@ -5,7 +5,7 @@ import { PRODUCTS } from "./store/products";
 import styles from "./page.module.css";
 
 const SHELF_PICKS = PRODUCTS.filter((p) =>
-  ["macadamia-kernels", "hass-avocado", "sweet-potato", "honey"].includes(p.id)
+  ["macadamia nuts", "hass-avocado", "sweet-potato", "organic honey"].includes(p.id)
 );
 
 export default function Home() {
@@ -16,13 +16,10 @@ export default function Home() {
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
-            Growing Together,{" "}
-            <span className={styles.heroAccent}>Harvesting the Future</span>
+            Lets plant  a  seed in rich earth,{" "}
+            <span className={styles.heroAccent}>And our  patient will harvest the rest.</span>
           </h1>
-          <p className={styles.heroSubtitle}>
-            Zedjah connects communities to organic agriculture through expert
-            consultancy, crowd farming, and sustainable market solutions.
-          </p>
+         
           <div className={styles.heroCtas}>
             <a href="/services" className="btn btn-accent" id="hero-cta-primary">
               Explore our services <ArrowRight size={18} aria-hidden="true" />
@@ -31,19 +28,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── Pullquote band ─── */}
-      <section className={styles.pullquote} id="pullquote">
-        <div className={`container ${styles.pullquoteInner}`}>
-          <p className={styles.pullquoteText}>
-            Good food begins at the source.<span className={styles.pullquoteBreak}> </span>
-            <span className={styles.pullquoteDim}>We stay close to it.</span>
-          </p>
-          <div className={styles.pullquoteMeta}>
-            <span className={styles.pullquoteKey}>From the farms of</span>
-            <span className={styles.pullquoteValue}>Zedjah Organic Crowd Farms</span>
-          </div>
-        </div>
-      </section>
+     
 
       {/* ─── From our shelf ─── */}
       <section className={styles.shelf} id="shelf-preview">
@@ -106,12 +91,17 @@ export default function Home() {
           <div className={styles.marketplaceGrid}>
             <div className={styles.marketplaceText}>
               <h2 className={styles.sectionTitle}>
-                Zedjah Marketplace{" "}
-                <span className={styles.titleAccent}>Harvests Delivered Direct</span>
+                <span style={{ whiteSpace: 'nowrap' }}>Zedjah Marketplace,</span> Harvests delivered direct <span className={styles.titleAccent}>From our farms, straight to your doorstep.</span>
               </h2>
               <p>
-                We are cultivating an innovative direct-to-consumer e-commerce platform. Soon, you will be able to purchase certified organic farm produce, premium agricultural tools, and specialized soil nutrients directly from our crowd-funded farms.
+                At Zedjah Marketplace, we are building something different. A direct bridge between our crowd-funded farms and your home where you can soon shop for certified organic farm produce, premium agricultural tools, and specialized soil nutrients without the middlemen.
               </p>
+              <p>
+                We grow it. You enjoy it. Fairly and transparently.
+              </p>
+              <h3 style={{ fontSize: 'var(--text-xl)', fontWeight: 600, marginTop: 'var(--space-lg)', marginBottom: 'var(--space-md)', color: 'var(--color-text-inverse)' }}>
+                Why shop with Zedjah?
+              </h3>
               <div className={styles.marketFeatures}>
                 <div className={styles.marketFeature}>
                   <div className={styles.featureIcon}>
@@ -119,7 +109,7 @@ export default function Home() {
                   </div>
                   <div>
                     <strong>100% Organic Certified</strong>
-                    <p>Verified organic crops grown under expert agricultural supervision.</p>
+                    <p>Every crop is grown under expert agricultural supervision and verified organic. No shortcuts, no chemicals — just clean, healthy food you can trust for your family.</p>
                   </div>
                 </div>
                 <div className={styles.marketFeature}>
@@ -128,10 +118,22 @@ export default function Home() {
                   </div>
                   <div>
                     <strong>Direct Farm Link</strong>
-                    <p>No middlemen. Better prices for consumers, fairer compensation for farmers.</p>
+                    <p>When you buy from Zedjah, you buy direct from the farmer. That means better prices for you and fairer earnings for the farmers who grow your food. No middlemen, just honest value on both sides.</p>
+                  </div>
+                </div>
+                <div className={styles.marketFeature}>
+                  <div className={styles.featureIcon}>
+                    <Sprout size={20} />
+                  </div>
+                  <div>
+                    <strong>Grown by a Community, for the Community</strong>
+                    <p>Our farms are crowd-funded and community-powered. When you choose Zedjah, you are not just shopping — you are supporting sustainable farming, empowering local farmers, and investing in a healthier food system.</p>
                   </div>
                 </div>
               </div>
+              <p style={{ marginTop: 'var(--space-lg)', fontSize: 'var(--text-lg)' }}>
+                <strong>Zedjah Marketplace is coming soon.</strong> Get ready to experience farm-fresh goodness, trusted quality, and fair prices delivered direct from harvest to home.
+              </p>
               <Link href="/store" className="btn btn-accent" id="landing-store-cta">
                 Explore Marketplace <ArrowRight size={16} />
               </Link>
@@ -139,8 +141,8 @@ export default function Home() {
             <div className={styles.marketplaceImageContainer}>
               <div className={styles.marketplaceImageWrapper}>
                 <Image
-                  src="/images/home-marketplace-organic-garden.jpeg"
-                  alt="Chard, kale and marigolds growing in an organic raised bed"
+                  src="/images/services-market-linkage-vendors.jpeg"
+                  alt="Vendors and shoppers trading fresh produce at a market"
                   width={600}
                   height={500}
                   className={styles.marketImg}
@@ -156,9 +158,7 @@ export default function Home() {
         <div className={`container ${styles.ctaLayout}`}>
           <div className={styles.ctaInner}>
             <h2 className={styles.ctaTitle}>Ready to grow with us?</h2>
-            <p className={styles.ctaSubtitle}>
-              Join hundreds of farmers building sustainable futures with Zedjah.
-            </p>
+            
             <div className={styles.ctaButtons}>
               <a href="/contact" className="btn btn-primary" id="cta-contact">
                 Get in Touch

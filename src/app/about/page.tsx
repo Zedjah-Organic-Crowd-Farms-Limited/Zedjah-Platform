@@ -8,24 +8,7 @@ export const metadata: Metadata = {
     "The story of Zedjah Organic Crowd Farms: how we began, who leads us, and the values behind our work in sustainable agriculture.",
 };
 
-const VALUES = [
-  {
-    title: "Accountability",
-    desc: "Being transparent in every value chain through the engagement level.",
-  },
-  {
-    title: "Innovation",
-    desc: "To remain steadfast at intuitive solution thinking to remain sustainable.",
-  },
-  {
-    title: "Integrity",
-    desc: "To accommodate humanity and orders of human rights in the peace of freedom and democracy.",
-  },
-  {
-    title: "Value for money",
-    desc: "To assure and credit return on investment (ROI) reducing and sustaining risks for prospective Agri business.",
-  },
-];
+
 
 export default function OurStoryPage() {
   return (
@@ -42,15 +25,20 @@ export default function OurStoryPage() {
       <section className={styles.origins} id="origins">
         <div className={`container ${styles.originsInner}`}>
           <h2 className={styles.sectionTitle}>Where it all begins</h2>
-          <p className={styles.originsText}>
-            At Zedjah Organic Crowd Farms, good food begins at the source. Born
-            from a history of poverty and food insecurity, we started as a relief
-            and community empowerment project and grew into a farm system
-            management company and organic food producer. We walk with farmers
-            through soil health, organic practices and market linkage, so every
-            harvest carries a story of people and place. The result is Zedjah: a
-            celebration of agroecology, built for the farmers who feed us.
-          </p>
+          <div className={styles.originsText}>
+            <p>
+              At Zedjah Organic Crowd Farms Ltd, we know good food doesn&apos;t start on the shelf. It starts in the soil, in the hands that till it.
+            </p>
+            <p>
+              We were born from hard ground, from poverty and food insecurity, as a small relief and community empowerment project. But we didn&apos;t stop at relief. We grew into a farm system management company and an organic food producer, because our farmers needed more than help. They needed a future.
+            </p>
+            <p>
+              Today, we walk with our farmers, season after season. We restore the soil, we grow clean and organic, and we link every harvest to a fair market. So when you taste a Zedjah harvest, you taste more than food. You taste the story of the people and the place behind it.
+            </p>
+            <p style={{ marginTop: 'var(--space-lg)', fontSize: 'var(--text-lg)', fontWeight: 600 }}>
+              This is <span style={{ whiteSpace: 'nowrap' }}>Zedjah Organic Crowd Farms</span> Ltd: a celebration of agroecology, built by and for the farmers who feed us.
+            </p>
+          </div>
           <a href="/contact" className="btn btn-primary" id="story-contact">
             Contact us
           </a>
@@ -62,22 +50,27 @@ export default function OurStoryPage() {
         <div className={`container ${styles.founderGrid}`}>
           <div className={styles.founderText}>
             <h2 className={styles.founderTitle}>
-              Youth-led. Organic-first. Proudly Kenyan.
+              <span style={{ whiteSpace: 'nowrap' }}>Zedjah Organic Crowd Farms</span> Ltd, Harvests Delivered Direct
             </h2>
             <div className={styles.founderCopy}>
               <p>
-                Zedjah is brought to you by Zachariah Mwangi, the founder behind
-                our work, who is dedicated to empowering communities through
-                sustainable agriculture.
+                Zedjah Organic Crowd Farms Ltd is brought to you by our founder, Zachariah Mwangi, driven by a simple belief: when farming puts people and nature first, everyone benefits.
               </p>
               <p>
-                Driven by accountability, innovation, integrity and value for
-                money, we put people and agroecology at the heart of farming.
+                We are building a marketplace that empowers communities through sustainable agriculture. Guided by accountability, innovation, integrity and value for money, we put people and agroecology at the heart of everything we do.
+              </p>
+              <h3 style={{ fontSize: 'var(--text-xl)', fontWeight: 600, marginTop: 'var(--space-md)', marginBottom: 'var(--space-sm)', color: 'var(--color-text-primary)' }}>What does that mean for you?</h3>
+              <p>
+                <strong>For farmers,</strong> we walk with you guiding you on the land, improving how you grow, and connecting you directly to ready markets so your hard work earns more.
               </p>
               <p>
-                Together, we are creating greater value for farmers: guiding them
-                on the land, connecting them to markets, and sharing organic
-                produce with the communities we serve.
+                <strong>For customers and clients,</strong> we bring you clean, certified organic produce you can trust fresh from our crowd funded farms, with no middlemen and full traceability from soil to plate.
+              </p>
+              <p>
+                Together, we are creating greater value where it matters most: healthier soils, stronger farmers, and nourishing food for the communities we serve.
+              </p>
+              <p style={{ marginTop: 'var(--space-lg)', fontSize: 'var(--text-lg)', fontWeight: 600 }}>
+                Zedjah Organic Crowd Farms where good farming creates good living.
               </p>
             </div>
             <a href="/contact" className="btn btn-primary" id="story-founder-cta">
@@ -87,7 +80,7 @@ export default function OurStoryPage() {
           <figure className={styles.founderFigure}>
             <div className={styles.founderPhoto}>
               <Image
-                src="/images/zachariah-mwangi.jpg"
+                src="/images/new_zachary_footer.jpeg"
                 alt="Zachariah Mwangi, founder of Zedjah, holding daisies in front of a maize field"
                 fill
                 sizes="(max-width: 960px) 90vw, 520px"
@@ -123,51 +116,42 @@ export default function OurStoryPage() {
       {/* Sustaining the soil, with mission and vision */}
       <section className={styles.purpose} id="mission">
         <div className="container">
-          <div className={styles.sustainHead}>
-            <h2 className={styles.sustainTitle}>Sustaining our soil and farms</h2>
-            <p className={styles.sustainText}>
-              Healthy soil is the foundation of a healthy farm. We champion
-              agroecology, organic inputs and sustainable practices that work in
-              harmony with nature, with no synthetic chemicals.
-            </p>
-          </div>
           <div className={styles.purposeGrid}>
             <div className={styles.purposeItem}>
-              <h3 className={styles.purposeTitle}>Our mission</h3>
+              <h3 className={styles.purposeTitle}>Our Mission</h3>
               <p className={styles.purposeText}>
-                To be an agricultural organisation service provider with accountability,
-                innovation, integrity and value for money attached to social economic
-                values at the heart of agroecology.
+                To be the agricultural partner you can count on.
+              </p>
+              <p className={styles.purposeText}>
+                At Zedjah Organic Crowd Farms Ltd, we do more than provide services. We walk with you.
+              </p>
+              <p className={styles.purposeText}>
+                We are driven by accountability, innovation, integrity, and real value for your money, with people and agroecology at the heart of everything we do.
+              </p>
+              <p className={styles.purposeText}>
+                For us, farming is not just about yields. It&apos;s about healthy soils, thriving communities, and a food system that works for the farmer and the future. That&apos;s why we put social and economic value back into agriculture, helping you grow more, earn more, and farm in a way that lasts.
+              </p>
+              <p className={styles.purposeText} style={{ fontWeight: 600, marginTop: 'var(--space-lg)' }}>
+                Your farm. Your growth. Our commitment.
               </p>
             </div>
             <div className={styles.purposeItem}>
-              <h3 className={styles.purposeTitle}>Our vision</h3>
+              <h3 className={styles.purposeTitle}>Our Vision</h3>
               <p className={styles.purposeText}>
-                To be the leading farm management and organic food industry in the
-                sustainable agriculture prioritising agroecology of the world we need
-                to create.
+                Leading the Future We Want to Farm In.
+              </p>
+              <p className={styles.purposeText}>
+                To be the leading force in farm management and organic food, shaping a sustainable agriculture that puts agroecology first and builds the world we all need to create.
+              </p>
+              <p className={styles.purposeText}>
+                We see a world where healthy soils feed healthy people, where farmers thrive, and where every harvest nourishes both community and planet. That&apos;s the future we are growing, with you, for you, and for generations to come.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className={styles.values} id="values">
-        <div className="container">
-          <div className={styles.valuesHead}>
-            <h2 className={styles.sectionTitle}>Core values</h2>
-          </div>
-          <div className={styles.valuesGrid}>
-            {VALUES.map((v) => (
-              <div key={v.title} className={styles.value}>
-                <h3 className={styles.valueTitle}>{v.title}</h3>
-                <p className={styles.valueDesc}>{v.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+     
 
       {/* Close */}
       <section className={styles.close} id="story-cta">

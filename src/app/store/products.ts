@@ -20,8 +20,8 @@ export type ShopProduct = {
 
 export const PRODUCTS: ShopProduct[] = [
   {
-    id: "macadamia-kernels",
-    name: "Raw macadamia kernels",
+    id: "macadamia nuts",
+    name: "Macadamia nuts",
     subtitle: "Slow-dried, from the first flush",
     grower: "zedjah",
     growerLabel: "Zedjah farms",
@@ -91,16 +91,16 @@ export const PRODUCTS: ShopProduct[] = [
   },
   {
     id: "sweet-potato",
-    name: "Orange-fleshed sweet potatoes",
-    subtitle: "Dug in the Meru outgrower network",
+    name: "Sweet Potatoes",
+    subtitle: "",
     grower: "partner",
     growerLabel: "Partner growers",
     category: "fresh",
     categoryLabel: "Fresh produce",
-    origin: "Meru outgrower network",
-    size: "5 kg sack",
-    price: "KES 900",
-    tagline: "Sweet, deep orange, high in beta-carotene.",
+    origin: "Mt Kenya region,Nyanza province",
+    size: "1 sack",
+    price: "KES 1,000-5,000",
+    tagline: "",
     description:
       "Lifted by hand from Meru outgrowers, cured for a week to set the sugars, and sacked in jute so they breathe. Store cool and dry, never in the fridge.",
     story:
@@ -114,15 +114,15 @@ export const PRODUCTS: ShopProduct[] = [
   },
   {
     id: "honey",
-    name: "Highland forest honey",
-    subtitle: "Raw, unfiltered, single-apiary",
+    name: "Organic Honey",
+    subtitle: "",
     grower: "partner",
     growerLabel: "Partner apiaries",
     category: "pantry",
     categoryLabel: "Pantry",
-    origin: "Mount Kenya foothills",
+    origin: "Mount Kenya region,Eastern province,Rift  Valley",
     size: "500 g jar",
-    price: "KES 780",
+    price: "KES 250-4000",
     tagline: "The forest, in a spoon.",
     description:
       "Harvested twice a year from log hives on the Mount Kenya foothills. Settled, not centrifuged, so the pollen and the character of the forest stay in the jar.",
