@@ -20,9 +20,9 @@ export type ShopProduct = {
 
 export const PRODUCTS: ShopProduct[] = [
   {
-    id: "macadamia nuts",
-    name: "Macadamia nuts",
-    subtitle: "Slow-dried, from the first flush",
+    id: "macadamia-nuts",
+    name: "Macadamia Nuts",
+    subtitle: "",
     grower: "zedjah",
     growerLabel: "Zedjah farms",
     category: "nuts-oils",

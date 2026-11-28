@@ -5,7 +5,7 @@ import { PRODUCTS } from "./store/products";
 import styles from "./page.module.css";
 
 const SHELF_PICKS = PRODUCTS.filter((p) =>
-  ["macadamia nuts", "hass-avocado", "sweet-potato", "organic honey"].includes(p.id)
+  ["macadamia-nuts", "hass-avocado", "sweet-potato", "organic honey"].includes(p.id)
 );
 
 export default function Home() {
@@ -153,7 +153,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CTA Banner ─── */}
+  
       <section className={styles.ctaBanner} id="cta-banner">
         <div className={`container ${styles.ctaLayout}`}>
           <div className={styles.ctaInner}>
