@@ -13,7 +13,6 @@ export type ShopProduct = {
   description: string;
   story: string;
   tone: "cream" | "olive" | "warm" | "mint" | "deep";
-  /** Optional real photo; when absent the card shows the typographic mark. */
   image?: string;
   details: { label: string; value: string }[];
 };
