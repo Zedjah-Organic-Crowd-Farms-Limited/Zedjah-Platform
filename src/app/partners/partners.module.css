@@ -9,7 +9,7 @@
   display: flex;
   align-items: flex-end;
   min-height: calc(100svh - var(--nav-height));
-  background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-surface-dark) 100%);
+  background: url('/images/partners-hero.jpg') center 30% / cover no-repeat;
   color: var(--color-text-inverse);
 }
 

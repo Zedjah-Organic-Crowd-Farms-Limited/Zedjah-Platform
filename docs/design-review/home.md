@@ -54,3 +54,14 @@ The logo (`zedjahLogo.svg`) in the navbar and footer is kept. It is branding, no
 - `src/app/services/ServiceCard.tsx` still expects a photo; nothing imports it.
 - ESLint errors in `src/app/api/webhooks/paystack/route.ts`, `src/components/layout/Navbar.tsx` and `src/components/payments/PaystackCheckoutButton.tsx` (existing).
 - The webhook route needs `RESEND_API_KEY` at build time (now provided in `.env.local`).
+
+## 6. Update: photos restored (5 Dec 2026)
+
+New photos were supplied and processed (resized and compressed, about 6 MB total) into `public/images`.
+
+- Heroes: Home, About, Services, Partners and Store.
+- Home: marketplace section (hands holding cherry tomatoes) and "Ready to grow with us?" band. Botanical art removed from the home page.
+- About: founder portrait of Zachariah Mwangi; founder text restored to "Youth-led. Organic-first. Proudly Kenyan."
+- Services: a photo on each of the seven service cards.
+- Shop: a photo on every product. Thyme, mangoes, lemons and pawpaw were removed because no photos were available. "Sun-dried bananas" became "Bananas".
+- Original uploads remain in `src/app/newImages` (not committed) until cleanup.

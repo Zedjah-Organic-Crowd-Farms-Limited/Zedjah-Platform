@@ -16,7 +16,8 @@ const SERVICES = [
     title: "Farm management services",
     slug: "farm-management",
     includes: ["Farm assessments", "Customized action plan", "Agribusiness consulting", "Farm designing"],
-    alt: "Aerial view of an organic farm with greenhouse and tidy crop beds",
+    image: "/images/service-farm-management.jpg",
+    alt: "Neat rows of crops stretching toward distant hills",
     description:
       "We help you run your farm like a thriving business. From planning and daily operations to record-keeping and productivity, we walk with you to make every acre more efficient, profitable, and sustainable.",
     rateLabel: "Farm assessment and planning",
@@ -28,7 +29,8 @@ const SERVICES = [
     title: "Soil health management services",
     slug: "soil-health",
     includes: ["Soil Testing", "Soil Analysis", "Plan and Soil Nutrition", "Soil Sampling", "Soil Liming"],
-    alt: "Hands holding fresh soil with young seedlings growing out of it",
+    image: "/images/service-soil-health.jpg",
+    alt: "Hands holding a handful of dark, healthy soil",
     description:
       "Healthy soil, healthy harvest. We test, restore, and enrich your soil so it feeds your crops naturally. Say goodbye to guesswork and hello to stronger roots, better yields, and a farm that gets better every season.",
     rateLabel: "Crop management and production, with soil fertility and nutrition",
@@ -40,7 +42,8 @@ const SERVICES = [
     title: "Organic agriculture consultation services",
     slug: "organic-consultation",
     includes: ["Sustainable agriculture and organic farming", "Agri-ecology and agroforestry"],
-    alt: "Organic agriculture consultation in the field",
+    image: "/images/service-organic-consultation.jpg",
+    alt: "An adviser talking with a farmer in the field, holding a plant",
     description:
       "Thinking of going organic or improving what you already do? We guide you step-by-step from certification to natural practices that work in your local conditions, so you can grow clean, chemical-free food with confidence.",
     rateLabel: "Sustainable farming practices",
@@ -52,7 +55,8 @@ const SERVICES = [
     title: "Agribusiness consultation services",
     slug: "agribusiness",
     includes: ["Digital Farm Produce Marketing", "Agritech Solutions"],
-    alt: "A farmer checking market prices on her phone in a maize field",
+    image: "/images/service-agribusiness.jpg",
+    alt: "A woman using a laptop in a green crop field",
     description:
       "Farming is business, and we help you treat it like one. We help you plan, budget, add value, and scale, turning your hard work in the field into real income and long-term growth.",
     rateLabel: "Agronomic and technical support, with a business plan and market research",
@@ -63,7 +67,8 @@ const SERVICES = [
     tone: "mint",
     title: "Market linkage",
     slug: "market-linkage",
-    alt: "Vendors and shoppers trading fresh produce at a market",
+    image: "/images/service-market-linkage.jpg",
+    alt: "A shopper walking through a market aisle of fresh produce",
     description:
       "You grow it, we help you sell it. We connect you to reliable buyers, fair prices, and markets that value your produce, so your harvest never goes to waste and your effort always pays.",
     rateLabel: "Custom packages and retainers",
@@ -73,7 +78,8 @@ const SERVICES = [
     title: "Crop management services",
     slug: "crop-disease",
     includes: ["Pruning", "Spraying", "Farm Designing", "Compost Manure"],
-    alt: "A farmer inspecting tomatoes on the vine for pests and disease",
+    image: "/images/service-crop-management.jpg",
+    alt: "A farmer tending rows of crops in the field",
     description:
       "Don't let pests and diseases steal your harvest. We help you spot problems early, prevent outbreaks, and treat them safely, keeping your crops healthy from seed to storage without harming your soil or health.",
     rateLabel: "Crop management and production",
@@ -85,7 +91,8 @@ const SERVICES = [
     title: "Organic farming inputs",
     slug: "organic-inputs",
     includes: ["Bio Stimulants", "Bio Fertilizers", "Bio Pesticides"],
-    alt: "Bio stimulants, bio fertilizers and bio pesticides",
+    image: "/images/service-organic-inputs.jpg",
+    alt: "Mounds of compost on a harvested field",
     description:
       "Get the right inputs you can trust. We supply genuine, eco-friendly bio stimulants, bio fertilizers, and bio pesticides that nourish your farm and protect your customers. No harmful chemicals, just pure growth.",
     rateLabel: "Custom packages and retainers",
@@ -96,7 +103,6 @@ const CLOSE = {
   title: "Where every farm starts",
   description:
     "A first conversation to assess your farm and outline a strategy, then training that puts the knowledge in your hands.",
-  alt: "Farmers sitting in a circle for an outdoor training session",
   rows: [
     { name: "Initial consultation, 1 to 2 hours", amount: "KES 1,000 – 2,500", unit: "per hour" },
     { name: "Training and extension services", amount: "KES 2,500 – 5,000", unit: "per workshop or training" },

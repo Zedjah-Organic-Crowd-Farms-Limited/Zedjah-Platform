@@ -1,7 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShoppingBag, Sprout } from "lucide-react";
 import { PRODUCTS } from "./store/products";
-import Botanical from "@/components/decor/Botanical";
 import styles from "./page.module.css";
 
 const SHELF_PICKS = PRODUCTS.filter((p) =>
@@ -14,7 +14,6 @@ export default function Home() {
       {/* ─── Hero Section ─── */}
       <section className={styles.hero} id="hero">
         <div className={styles.heroOverlay} />
-        <Botanical className={`${styles.decor} ${styles.heroDecor}`} />
         <div className={styles.heroContent}>
           <h1 className={styles.heroTitle}>
             Organic food,{" "}
@@ -54,8 +53,21 @@ export default function Home() {
                 id={`shelf-${p.id}`}
                 data-tone={p.tone}
               >
-                <div className={styles.shelfCardMark} aria-hidden="true">
-                  <span>{p.name}</span>
+                <div
+                  className={`${styles.shelfCardMark} ${p.image ? styles.shelfCardMarkPhoto : ""}`}
+                  aria-hidden="true"
+                >
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 45vw, (max-width: 1100px) 45vw, 22vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  ) : (
+                    <span>{p.name}</span>
+                  )}
                 </div>
                 <div className={styles.shelfCardBody}>
                   <h3 className={styles.shelfCardTitle}>{p.name}</h3>
@@ -122,8 +134,17 @@ export default function Home() {
                 Browse the shelf <ArrowRight size={16} />
               </Link>
             </div>
-            <div className={styles.artPanel} aria-hidden="true">
-              <Botanical className={`${styles.decor} ${styles.marketDecor}`} />
+            <div className={styles.marketplaceImageContainer}>
+              <div className={styles.marketplaceImageWrapper}>
+                <Image
+                  src="/images/home-marketplace-harvest.jpg"
+                  alt="Hands holding a fresh harvest of ripe cherry tomatoes in the garden"
+                  width={1200}
+                  height={1600}
+                  sizes="(max-width: 960px) 90vw, 56vw"
+                  className={styles.marketImg}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -143,8 +164,14 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className={styles.artPanel} aria-hidden="true">
-            <Botanical className={`${styles.decor} ${styles.ctaDecor}`} />
+          <div className={styles.ctaPhoto}>
+            <Image
+              src="/images/home-cta.jpg"
+              alt="Hands scattering soil over a freshly prepared field"
+              fill
+              sizes="(max-width: 960px) 90vw, 560px"
+              style={{ objectFit: "cover" }}
+            />
           </div>
         </div>
       </section>

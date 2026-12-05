@@ -10,7 +10,9 @@
   display: flex;
   align-items: flex-end;
   min-height: 60svh;
-  background: linear-gradient(0deg, var(--color-surface-dark) 0%, var(--color-primary-dark) 100%);
+  background:
+    linear-gradient(0deg, color-mix(in srgb, var(--color-surface-dark) 88%, transparent) 0%, color-mix(in srgb, var(--color-surface-dark) 55%, transparent) 100%),
+    url('/images/store-hero.jpg') center / cover no-repeat;
   color: var(--color-text-inverse);
 }
 

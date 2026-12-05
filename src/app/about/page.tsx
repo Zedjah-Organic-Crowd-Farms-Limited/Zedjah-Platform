@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Botanical from "@/components/decor/Botanical";
+import Image from "next/image";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -42,22 +42,41 @@ export default function OurStoryPage() {
       <section className={styles.founder} id="founder">
         <div className={`container ${styles.founderGrid}`}>
           <div className={styles.founderText}>
-            <h2 className={styles.founderTitle}>Started by Zachariah Mwangi</h2>
+            <h2 className={styles.founderTitle}>
+              Youth-led. Organic-first. Proudly Kenyan.
+            </h2>
             <div className={styles.founderCopy}>
               <p>
-                Zachariah believed that when farming puts people and nature first, everyone benefits. That belief is still the reason we do this.
+                Zedjah is brought to you by Zachariah Mwangi, the founder behind
+                our work, who is dedicated to empowering communities through
+                sustainable agriculture.
               </p>
               <p>
-                For farmers, that means practical help on the land and a fair route to market. For customers, it means organic food, bought direct, with no middlemen.
+                Driven by accountability, innovation, integrity and value for
+                money, we put people and agroecology at the heart of farming.
+              </p>
+              <p>
+                Together, we are creating greater value for farmers: guiding them
+                on the land, connecting them to markets, and sharing organic
+                produce with the communities we serve.
               </p>
             </div>
             <a href="/contact" className="btn btn-primary" id="story-founder-cta">
               Work with us
             </a>
           </div>
-          <div className={styles.founderArt} aria-hidden="true">
-            <Botanical className={styles.founderDecor} />
-          </div>
+          <figure className={styles.founderFigure}>
+            <div className={styles.founderPhoto}>
+              <Image
+                src="/images/about-founder.jpg"
+                alt="Zachariah Mwangi, founder of Zedjah, smiling and holding daisies in front of a maize field"
+                fill
+                sizes="(max-width: 960px) 90vw, 520px"
+                style={{ objectFit: "cover", objectPosition: "50% 20%" }}
+              />
+            </div>
+            <figcaption className={styles.caption}>Zachariah Mwangi, Founder</figcaption>
+          </figure>
         </div>
       </section>
 
