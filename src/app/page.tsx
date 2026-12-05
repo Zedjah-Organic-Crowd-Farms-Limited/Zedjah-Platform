@@ -5,7 +5,7 @@ import Botanical from "@/components/decor/Botanical";
 import styles from "./page.module.css";
 
 const SHELF_PICKS = PRODUCTS.filter((p) =>
-  ["macadamia-nuts", "macadamia-oil", "hass-avocado", "sweet-potato"].includes(p.id)
+  ["macadamia-nuts", "hass-avocado", "sweet-potato", "banana"].includes(p.id)
 );
 
 export default function Home() {
@@ -59,7 +59,7 @@ export default function Home() {
                 </div>
                 <div className={styles.shelfCardBody}>
                   <h3 className={styles.shelfCardTitle}>{p.name}</h3>
-                  <p className={styles.shelfCardSub}>{p.subtitle}</p>
+                  <p className={styles.shelfCardSub}>From {p.origin}</p>
                   <div className={styles.shelfCardFoot}>
                     <span className={`${styles.shelfCardPrice} num`}>{p.price}</span>
                     <span className={styles.shelfCardCta}>
