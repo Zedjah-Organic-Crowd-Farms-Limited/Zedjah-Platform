@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import styles from "./store.module.css";
 import ShopCatalog from "./ShopCatalog";
-import { PRODUCTS } from "./products";
+import { PRODUCTS, CATEGORY_LABELS, type ShopCategory } from "./products";
 
 export const metadata: Metadata = {
   title: "Shop",
@@ -10,11 +10,13 @@ export const metadata: Metadata = {
     "The Zedjah Shop: organic produce grown on our farms and by partner farmers across Kenya.",
 };
 
-const CATEGORIES = [
-  { key: "fresh", label: "Fresh produce", count: PRODUCTS.filter((p) => p.category === "fresh").length },
-  { key: "nuts-oils", label: "Nuts and oils", count: PRODUCTS.filter((p) => p.category === "nuts-oils").length },
-  { key: "pantry", label: "Pantry", count: PRODUCTS.filter((p) => p.category === "pantry").length },
-];
+const CATEGORY_ORDER: ShopCategory[] = ["oil-crops", "roots-tubers-stems", "herbs-spices", "fruit"];
+
+const CATEGORIES = CATEGORY_ORDER.map((key) => ({
+  key,
+  label: CATEGORY_LABELS[key],
+  count: PRODUCTS.filter((p) => p.category === key).length,
+}));
 
 const GROWERS = [
   { key: "zedjah", label: "Zedjah farms", count: PRODUCTS.filter((p) => p.grower === "zedjah").length },

@@ -314,6 +314,21 @@
   color: var(--color-primary);
 }
 
+.heroLead {
+  max-width: 40ch;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  color: var(--color-accent);
+}
+
+.purposeSmall {
+  max-width: 40ch;
+  font-size: var(--text-lg);
+  color: var(--color-text-inverse);
+  opacity: 0.85;
+}
+
 /* ─── Founder botanical (replaces the portrait) ─── */
 .founderArt {
   position: relative;

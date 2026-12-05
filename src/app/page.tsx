@@ -5,7 +5,7 @@ import Botanical from "@/components/decor/Botanical";
 import styles from "./page.module.css";
 
 const SHELF_PICKS = PRODUCTS.filter((p) =>
-  ["macadamia-nuts", "hass-avocado", "sweet-potato", "honey"].includes(p.id)
+  ["macadamia-nuts", "macadamia-oil", "hass-avocado", "sweet-potato"].includes(p.id)
 );
 
 export default function Home() {

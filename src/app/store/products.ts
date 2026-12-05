@@ -1,10 +1,16 @@
+export type ShopCategory =
+  | "oil-crops"
+  | "roots-tubers-stems"
+  | "herbs-spices"
+  | "fruit";
+
 export type ShopProduct = {
   id: string;
   name: string;
   subtitle: string;
   grower: string;
   growerLabel: string;
-  category: string;
+  category: ShopCategory;
   categoryLabel: string;
   origin: string;
   size: string;
@@ -17,51 +23,86 @@ export type ShopProduct = {
   details: { label: string; value: string }[];
 };
 
+export const CATEGORY_LABELS: Record<ShopCategory, string> = {
+  "oil-crops": "Oil crops",
+  "roots-tubers-stems": "Roots, tubers and stems",
+  "herbs-spices": "Herbs and spices",
+  fruit: "Fruit",
+};
+
+const PRICE_SOON = "Price coming soon";
+
+/* Products added without a price or pack size yet. Owner to confirm the details. */
+function newItem(
+  id: string,
+  name: string,
+  category: ShopCategory,
+  tagline: string,
+  tone: ShopProduct["tone"]
+): ShopProduct {
+  return {
+    id,
+    name,
+    subtitle: "",
+    grower: "partner",
+    growerLabel: "Partner growers",
+    category,
+    categoryLabel: CATEGORY_LABELS[category],
+    origin: "Kenya",
+    size: "1 kg",
+    price: PRICE_SOON,
+    tagline,
+    description: `${name} from our partner farmers in Kenya.`,
+    story: "Grown by partner farmers in Kenya.",
+    tone,
+    details: [{ label: "Grown in", value: "Kenya" }],
+  };
+}
+
 export const PRODUCTS: ShopProduct[] = [
+  /* ─── Oil crops ─── */
   {
     id: "macadamia-nuts",
-    name: "Macadamia Nuts",
+    name: "Macadamia nuts",
     subtitle: "",
     grower: "zedjah",
     growerLabel: "Zedjah farms",
-    category: "nuts-oils",
-    categoryLabel: "Nuts and oils",
-    origin: "Murang'a highlands",
+    category: "oil-crops",
+    categoryLabel: CATEGORY_LABELS["oil-crops"],
+    origin: "Murang'a",
     size: "500 g pouch",
     price: "KES 1,200",
-    tagline: "Clean. Buttery. Beautifully sweet.",
+    tagline: "Buttery and sweet.",
     description:
-      "Hand-cracked kernels from the first flush of the season. Slow-dried at low temperatures so the natural oils stay intact. Resealable, nitrogen-flushed pouch.",
+      "Macadamia nuts from our own farm above Murang'a. Dried slowly and sorted by hand, so only the best whole nuts go in the pouch.",
     story:
-      "Our macadamia grows on the slopes above Murang'a, where cool nights thicken the kernel and slow the ripening. The crack is done by hand and the sort is done twice: once by eye, once by moisture. Only Style 1 whole kernels reach the pouch.",
+      "The trees grow on the slopes above Murang'a, where the cool nights help the nuts ripen well.",
     tone: "deep",
     details: [
-      { label: "Grade", value: "Style 1, whole" },
-      { label: "Moisture", value: "≤ 1.5%" },
-      { label: "Shelf life", value: "9 months sealed" },
+      { label: "Grade", value: "Whole nuts" },
+      { label: "Pack", value: "500 g, resealable" },
     ],
   },
   {
     id: "macadamia-oil",
-    name: "Cold-pressed macadamia oil",
+    name: "Macadamia oil",
     subtitle: "Pressed in small batches",
     grower: "zedjah",
     growerLabel: "Zedjah farms",
-    category: "nuts-oils",
-    categoryLabel: "Nuts and oils",
-    origin: "Pressed in Nairobi",
+    category: "oil-crops",
+    categoryLabel: CATEGORY_LABELS["oil-crops"],
+    origin: "Nairobi",
     size: "250 ml bottle",
     price: "KES 1,800",
-    tagline: "A kitchen oil with a long, high smoke point.",
+    tagline: "A good everyday cooking oil.",
     description:
-      "Expeller-pressed below 40°C from our own kernels. No solvents, no deodorising, no bleaching. A still, golden oil that holds its character in heat and on the plate.",
+      "Pressed from our own macadamia nuts in small batches. No chemicals are used to refine it, so it keeps its natural flavour.",
     story:
-      "We press weekly in small batches to keep the oil close to the harvest. Each bottle lists the pressing date so you know the oil in your kitchen is never more than a season from the tree.",
+      "We press in small batches so the oil stays fresh. Each bottle shows the date it was pressed.",
     tone: "cream",
     details: [
-      { label: "Process", value: "Cold-pressed, unrefined" },
-      { label: "Smoke point", value: "210°C" },
-      { label: "Use for", value: "Dressings, searing, baking" },
+      { label: "Pressed", value: "Cold, in small batches" },
+      { label: "Good for", value: "Frying, dressings, baking" },
     ],
   },
   {
@@ -70,136 +111,92 @@ export const PRODUCTS: ShopProduct[] = [
     subtitle: "Picked the day you order",
     grower: "partner",
     growerLabel: "Partner growers",
-    category: "fresh",
-    categoryLabel: "Fresh produce",
-    origin: "Nyeri cooperative",
+    category: "oil-crops",
+    categoryLabel: CATEGORY_LABELS["oil-crops"],
+    origin: "Nyeri",
     size: "Crate of 12",
     price: "KES 540",
-    tagline: "A crate of just-ripe Hass, no bruises.",
+    tagline: "A crate of ripe Hass avocados.",
     description:
-      "Picked at Nyeri's hard-mature stage, graded the same day, delivered within 48 hours. Each crate carries the picker's name on the inside of the lid.",
+      "Hass avocados from a group of farms around Nyeri. Picked when they are firm and ready to ripen at home.",
     story:
-      "Our avocados come from a cooperative of fourteen farms around Nyeri. We pay the farmgate price the day the crop is lifted, grade for export-quality at our Nairobi warehouse, and send the rest straight to the shop.",
+      "The farms are part of a cooperative. Farmers get paid when the crop is picked, and the fruit goes straight to the shop.",
     tone: "olive",
     details: [
       { label: "Count", value: "12 avocados" },
-      { label: "Grade", value: "Hard-mature, uniform size" },
-      { label: "Ready to eat", value: "4 to 6 days from delivery" },
+      { label: "Ripe in", value: "4 to 6 days" },
     ],
   },
+  newItem("groundnuts", "Groundnuts", "oil-crops", "Groundnuts from our growers.", "olive"),
+
+  /* ─── Roots, tubers and stems ─── */
   {
     id: "sweet-potato",
-    name: "Sweet Potatoes",
+    name: "Sweet potatoes",
     subtitle: "",
     grower: "partner",
     growerLabel: "Partner growers",
-    category: "fresh",
-    categoryLabel: "Fresh produce",
-    origin: "Mt Kenya region,Nyanza province",
+    category: "roots-tubers-stems",
+    categoryLabel: CATEGORY_LABELS["roots-tubers-stems"],
+    origin: "Meru",
     size: "1 sack",
     price: "KES 1,000-5,000",
-    tagline: "",
+    tagline: "Sweet, orange and easy to store.",
     description:
-      "Lifted by hand from Meru outgrowers, cured for a week to set the sugars, and sacked in jute so they breathe. Store cool and dry, never in the fridge.",
+      "Sweet potatoes dug by hand from farms in Meru. They are left to dry for a week before they are sacked, so they keep well.",
     story:
-      "Orange-fleshed sweet potato was planted across our Meru network for the children, not the market. The surplus is now a shop staple, and the farmgate price has doubled.",
+      "We started growing orange sweet potatoes in Meru for the children, and now the extra harvest sells in the shop.",
     tone: "warm",
     details: [
       { label: "Varieties", value: "Vitaa, Kabode" },
-      { label: "Cure", value: "7 days at 28°C before sack" },
-      { label: "Keeps", value: "4 to 6 weeks, cool and dry" },
+      { label: "Keep", value: "4 to 6 weeks in a cool, dry place" },
     ],
   },
-  {
-    id: "honey",
-    name: "Organic Honey",
-    subtitle: "",
-    grower: "partner",
-    growerLabel: "Partner apiaries",
-    category: "pantry",
-    categoryLabel: "Pantry",
-    origin: "Mount Kenya region,Eastern province,Rift  Valley",
-    size: "500 g jar",
-    price: "KES 250-4000",
-    tagline: "The forest, in a spoon.",
-    description:
-      "Harvested twice a year from log hives on the Mount Kenya foothills. Settled, not centrifuged, so the pollen and the character of the forest stay in the jar.",
-    story:
-      "The apiary sits above 1,900 metres, where wild acacia, mutamaiyu and moist forest flowers run the year. The jar you lift from the shelf carries the apiary's lot number and the week it was drawn.",
-    tone: "warm",
-    details: [
-      { label: "Process", value: "Cold-settled, unfiltered" },
-      { label: "Pollen", value: "Acacia, mutamaiyu, forest herbs" },
-      { label: "Crystallises", value: "After 6 to 9 months. Warm gently to loosen." },
-    ],
-  },
-  {
-    id: "coffee",
-    name: "Shade-grown Arabica beans",
-    subtitle: "Ruiru 11 varietal, whole bean",
-    grower: "partner",
-    growerLabel: "Partner growers",
-    category: "pantry",
-    categoryLabel: "Pantry",
-    origin: "Nyeri",
-    size: "250 g, whole bean",
-    price: "KES 950",
-    tagline: "A bright, clean Nyeri cup.",
-    description:
-      "Grown under native shade in Nyeri, washed on the farm, and roasted light to let the Ruiru 11's crisp acidity through. Whole bean, with the roast date on the pack.",
-    story:
-      "Our growers were advised to clear the shade trees for yield. We advised them not to. The shade slows the cherry, lifts the sugar, and keeps the soil cool. The cup speaks for itself.",
-    tone: "deep",
-    details: [
-      { label: "Varietal", value: "Ruiru 11" },
-      { label: "Process", value: "Fully washed" },
-      { label: "Roast", value: "Light, roast date on pack" },
-    ],
-  },
+  newItem("cassava", "Cassava", "roots-tubers-stems", "Fresh cassava from our growers.", "warm"),
+  newItem("yams", "Yams", "roots-tubers-stems", "Fresh yams from our growers.", "warm"),
+  newItem("arrowroot", "Arrowroot", "roots-tubers-stems", "Arrowroot from our growers.", "warm"),
+
+  /* ─── Herbs and spices ─── */
+  newItem("rosemary", "Rosemary", "herbs-spices", "Fresh rosemary, cut to order.", "mint"),
+  newItem("thyme", "Thyme", "herbs-spices", "Fresh thyme, cut to order.", "mint"),
+  newItem("dill", "Dill", "herbs-spices", "Fresh dill, cut to order.", "mint"),
+  newItem("sage", "Sage", "herbs-spices", "Fresh sage, cut to order.", "mint"),
+  newItem("mint", "Mint", "herbs-spices", "Fresh mint, cut to order.", "mint"),
+  newItem("cardamom", "Cardamom", "herbs-spices", "Aromatic cardamom from our growers.", "mint"),
+  newItem("turmeric", "Turmeric", "herbs-spices", "Turmeric root from our growers.", "warm"),
+  newItem("ginger", "Ginger", "herbs-spices", "Fresh ginger from our growers.", "warm"),
+  newItem("black-pepper", "Black pepper", "herbs-spices", "Black pepper from our growers.", "deep"),
+  newItem("cloves", "Cloves", "herbs-spices", "Whole cloves from our growers.", "deep"),
+  newItem("cumin", "Cumin", "herbs-spices", "Cumin seed from our growers.", "cream"),
+  newItem("chilli", "Chilli", "herbs-spices", "Chillies from our growers.", "deep"),
+
+  /* ─── Fruit ─── */
+  newItem("pomegranates", "Pomegranates", "fruit", "Pomegranates from our growers.", "cream"),
+  newItem("mangoes", "Mangoes", "fruit", "Sweet mangoes from our growers.", "cream"),
+  newItem("oranges", "Oranges", "fruit", "Juicy oranges from our growers.", "cream"),
+  newItem("lemons", "Lemons", "fruit", "Lemons from our growers.", "cream"),
+  newItem("pawpaw", "Pawpaw", "fruit", "Ripe pawpaw from our growers.", "cream"),
+
   {
     id: "banana",
     name: "Sun-dried bananas",
-    subtitle: "No sugar, no sulphites",
+    subtitle: "No sugar added",
     grower: "partner",
     growerLabel: "Partner growers",
-    category: "pantry",
-    categoryLabel: "Pantry",
-    origin: "Embu women's cooperative",
+    category: "fruit",
+    categoryLabel: CATEGORY_LABELS.fruit,
+    origin: "Embu",
     size: "200 g pack",
     price: "KES 360",
-    tagline: "Chewy, caramel-dark, unsweetened.",
+    tagline: "Chewy and naturally sweet.",
     description:
-      "Ripe apple bananas, sliced thin and sun-dried on raised racks. Nothing added. The dark colour is the sugar in the fruit, not a syrup.",
+      "Ripe bananas, sliced thin and dried in the sun. Nothing is added. The dark colour comes from the fruit itself.",
     story:
-      "A group of forty-three women in Embu ferment, slice and dry the glut from their own farms. The cooperative keeps the margin that a middleman would have taken.",
+      "A group of women in Embu dry the extra bananas from their farms. The group keeps the money a middleman would have taken.",
     tone: "cream",
     details: [
-      { label: "Ingredients", value: "Apple banana. That is all." },
-      { label: "Dry", value: "Sun, 72 hours on raised racks" },
+      { label: "Ingredients", value: "Bananas only" },
       { label: "Keeps", value: "3 months, cool and sealed" },
-    ],
-  },
-  {
-    id: "beans",
-    name: "Heirloom black beans",
-    subtitle: "Dryland-grown, hand-sorted",
-    grower: "partner",
-    growerLabel: "Partner growers",
-    category: "pantry",
-    categoryLabel: "Pantry",
-    origin: "Kitui dryland cluster",
-    size: "2 kg bag",
-    price: "KES 620",
-    tagline: "Rich, earthy, holds its shape.",
-    description:
-      "An heirloom black bean our Kitui growers have kept going through dry seasons for generations. Thin-skinned, deeply earthy, and holds its shape in a long simmer.",
-    story:
-      "The variety nearly disappeared in the switch to hybrid seed. We buy at a premium so the growers keep saving it, and the seed bank holds the backup.",
-    tone: "mint",
-    details: [
-      { label: "Variety", value: "Local heirloom" },
-      { label: "Sort", value: "Hand-sorted twice" },
-      { label: "Soak", value: "Overnight, then simmer 70 minutes" },
     ],
   },
 ];

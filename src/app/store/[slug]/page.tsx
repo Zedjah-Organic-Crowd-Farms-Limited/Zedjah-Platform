@@ -110,7 +110,9 @@ export default async function ProductPage({ params }: Props) {
 
               <div className={styles.priceRow}>
                 <span className={`${styles.productPrice} num`}>{product.price}</span>
-                <span className={styles.priceUnit}>for one {product.size.toLowerCase()}</span>
+                {product.price.startsWith("KES") && (
+                  <span className={styles.priceUnit}>for one {product.size.toLowerCase()}</span>
+                )}
               </div>
 
               <div className={styles.availability}>
