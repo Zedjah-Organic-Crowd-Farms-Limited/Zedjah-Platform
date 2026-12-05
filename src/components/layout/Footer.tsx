@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import CookieSettingsButton from "@/components/consent/CookieSettingsButton";
 import styles from "./Footer.module.css";
 
 const FOOTER_LINKS = {
@@ -11,6 +12,12 @@ const FOOTER_LINKS = {
     { label: "Contact Us", href: "/contact" },
   ],
 };
+
+const LEGAL_LINKS = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Cookies", href: "/cookies" },
+];
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -65,6 +72,14 @@ export default function Footer() {
             &copy; {currentYear} Zedjah Organic Crowd Farms Ltd. All rights reserved.
           </p>
 
+          <nav className={styles.legalLinks} aria-label="Legal">
+            {LEGAL_LINKS.map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+            <CookieSettingsButton className={styles.legalButton} />
+          </nav>
         </div>
       </div>
     </footer>

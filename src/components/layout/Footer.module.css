@@ -122,7 +122,9 @@
 .bottomInner {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md) var(--space-lg);
   max-width: var(--max-width);
   margin: 0;
   padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-4xl);
@@ -136,18 +138,27 @@
 
 .legalLinks {
   display: flex;
-  gap: var(--space-lg);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
 }
 
-.legalLinks a {
+.legalLinks a,
+.legalButton {
   font-size: var(--text-xs);
   color: var(--color-text-inverse);
   opacity: 0.7;
   text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
   transition: color var(--transition-fast);
 }
 
-.legalLinks a:hover {
+.legalLinks a:hover,
+.legalButton:hover {
   color: var(--color-accent);
 }
 
@@ -187,4 +198,14 @@
 
 .socialLink:active {
   background: var(--color-accent-dark);
+}
+
+/* Button styled as a footer link (cookie settings) */
+button.footerLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }

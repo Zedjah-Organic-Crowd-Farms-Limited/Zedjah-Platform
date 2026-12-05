@@ -1,0 +1,114 @@
+/* Cookie banner: bottom sheet, kept above the WhatsApp button and within the palette. */
+.banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  background: var(--color-surface-card);
+  border-top: 2px solid var(--color-primary);
+  box-shadow: var(--shadow-xl);
+  color: var(--color-text-primary);
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.copy {
+  flex: 1 1 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.copy p {
+  font-size: var(--text-sm);
+  max-width: 62ch;
+}
+
+.copy a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.option div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.option span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.option strong {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.locked {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.customise {
+  color: var(--color-primary);
+}
+
+@media (max-width: 560px) {
+  .actions {
+    width: 100%;
+  }
+  .actions .btn {
+    flex: 1 1 auto;
+  }
+}
