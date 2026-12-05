@@ -168,10 +168,10 @@ export default function ContactPage() {
       {/* Map */}
       <section className={styles.mapSection} id="location-map">
         <div className={`container ${styles.mapHead}`}>
-          <h2 className={styles.sectionTitle}>Find the farm</h2>
+          <h2 className={styles.sectionTitle}>Find us</h2>
           <p className={styles.mapSub}>
-            We sit in Kirinyaga County, on the south-west slope of Mount Kenya.
-            Drop by on a Thursday or Friday for the farm tour.
+            Our post office is in Kerugoya, Kirinyaga County, Kenya.
+            Call or message us before you visit.
           </p>
         </div>
         <div className="container">
