@@ -66,7 +66,6 @@ export const PRODUCTS: ShopProduct[] = [
   },
   {
     id: "hass-avocado",
-    image: "/images/store-product-hass-avocado.jpeg",
     name: "Hass avocados",
     subtitle: "Picked the day you order",
     grower: "partner",

@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   min-height: calc(100svh - var(--nav-height));
-  background: url('/images/landingHero.jpeg') center / cover no-repeat;
+  background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-surface-dark) 100%);
   color: var(--color-text-inverse);
 }
 
@@ -438,6 +438,57 @@
   color: var(--color-primary);
 }
 
+/* ─── Botanical decoration (replaces photos in empty space) ─── */
+.artPanel {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  max-width: 480px;
+  width: 100%;
+  justify-self: center;
+}
+
+.decor {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.heroDecor {
+  top: auto;
+  left: auto;
+  right: -4%;
+  bottom: -8%;
+  width: min(42vw, 460px);
+  height: min(42vw, 460px);
+  color: var(--color-accent);
+  opacity: 0.16;
+}
+
+.marketDecor {
+  color: var(--color-accent);
+}
+
+.ctaDecor {
+  color: var(--color-primary);
+}
+
+.marketHeading {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-md);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-text-inverse);
+}
+
+.marketSoon {
+  margin-top: var(--space-lg);
+  font-size: var(--text-lg);
+}
+
 /* ─── Responsive ─── */
 @media (max-width: 960px) {
 
@@ -484,7 +535,8 @@
 }
 
 @media (max-width: 480px) {
-  .shelfGrid { grid-template-columns: minmax(0, 1fr); }
+  .shelfGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+  .shelfCardFoot { flex-wrap: wrap; }
   .heroContent {
     padding-bottom: var(--space-3xl);
   }

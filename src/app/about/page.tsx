@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Botanical from "@/components/decor/Botanical";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -77,22 +77,13 @@ export default function OurStoryPage() {
               Work with us
             </a>
           </div>
-          <figure className={styles.founderFigure}>
-            <div className={styles.founderPhoto}>
-              <Image
-                src="/images/new_zachary_footer.jpeg"
-                alt="Zachariah Mwangi, founder of Zedjah, holding daisies in front of a maize field"
-                fill
-                sizes="(max-width: 960px) 90vw, 520px"
-                style={{ objectFit: "cover", objectPosition: "50% 20%" }}
-              />
-            </div>
-            <figcaption className={styles.caption}>Zachariah Mwangi, Founder</figcaption>
-          </figure>
+          <div className={styles.founderArt} aria-hidden="true">
+            <Botanical className={styles.founderDecor} />
+          </div>
         </div>
       </section>
 
-      {/* Community partnerships, then a wide photograph */}
+      {/* Community partnerships */}
       <section className={styles.community} id="community">
         <div className={`container ${styles.communityHead}`}>
           <h2 className={styles.sectionTitle}>Rooted in community partnerships</h2>
@@ -101,15 +92,6 @@ export default function OurStoryPage() {
             organic training, financial literacy and reliable market linkage, so
             that every harvest strengthens the community that grew it.
           </p>
-        </div>
-        <div className={styles.wide} id="homestead">
-          <Image
-            src="/images/about-community-field-consultation.jpeg"
-            alt="Zedjah advisors and a farmer talking through the crop in a maize field"
-            fill
-            sizes="100vw"
-            style={{ objectFit: "cover", objectPosition: "50% 5%" }}
-          />
         </div>
       </section>
 

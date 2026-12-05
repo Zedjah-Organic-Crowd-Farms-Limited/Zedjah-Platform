@@ -11,7 +11,7 @@
   display: flex;
   align-items: flex-end;
   min-height: calc(100svh - var(--nav-height));
-  background: url('/images/services-hero-kale-farm.jpeg') center 38% / cover no-repeat;
+  background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-surface-dark) 100%);
   color: var(--color-text-inverse);
 }
 
@@ -262,6 +262,18 @@
   position: relative;
   min-height: 320px;
   background: var(--color-primary-dark);
+}
+
+/* Botanical panel, used where a service has no photo */
+.cardDecor {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 76%;
+  height: 76%;
+  color: var(--color-accent);
+  opacity: 0.18;
+  pointer-events: none;
 }
 
 /* Closing card */

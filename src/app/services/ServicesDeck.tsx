@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import Botanical from "@/components/decor/Botanical";
 import styles from "./services.module.css";
 
 export interface DeckService {
   slug: string;
   title: string;
   description: string;
-  image: string;
-  alt: string;
+  image?: string;
+  alt?: string;
   tone: string;
   includes?: string[];
   rateLabel: string;
@@ -155,14 +156,18 @@ export default function ServicesDeck({
                   Get this service <ArrowRight size={16} />
                 </a>
               </div>
-              <div className={styles.cardImage}>
-                <Image
-                  src={s.image}
-                  alt={s.alt}
-                  fill
-                  sizes="(max-width: 960px) 90vw, 480px"
-                  style={{ objectFit: "cover" }}
-                />
+              <div className={styles.cardImage} aria-hidden={s.image ? undefined : true}>
+                {s.image ? (
+                  <Image
+                    src={s.image}
+                    alt={s.alt ?? ""}
+                    fill
+                    sizes="(max-width: 960px) 90vw, 480px"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <Botanical className={styles.cardDecor} />
+                )}
               </div>
             </article>
           ))}
