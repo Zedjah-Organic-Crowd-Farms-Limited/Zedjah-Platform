@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!product) return { title: "Shop" };
   return {
     title: product.name,
-    description: `${product.name} from ${product.origin}.`,
+    description: `${product.name}. Sizes ${product.size}, ${product.price}.`,
   };
 }
 
@@ -70,11 +70,7 @@ export default async function ProductPage({ params }: Props) {
 
               <dl className={styles.productDetails}>
                 <div>
-                  <dt>From</dt>
-                  <dd>{product.origin}</dd>
-                </div>
-                <div>
-                  <dt>Size</dt>
+                  <dt>Sizes</dt>
                   <dd>{product.size}</dd>
                 </div>
               </dl>
@@ -127,7 +123,7 @@ export default async function ProductPage({ params }: Props) {
                   </div>
                   <div className={styles.cardBody}>
                     <h3 className={styles.cardTitle}>{r.name}</h3>
-                    <p className={styles.cardSubtitle}>{r.origin}</p>
+                    <p className={styles.cardSubtitle}>{r.size}</p>
                     <div className={styles.cardFoot}>
                       <span className={`${styles.cardPrice} num`}>{r.price}</span>
                       <span className={styles.cardLink}>
