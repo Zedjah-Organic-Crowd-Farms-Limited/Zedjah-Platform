@@ -71,7 +71,7 @@ export default function Home() {
                 </div>
                 <div className={styles.shelfCardBody}>
                   <h3 className={styles.shelfCardTitle}>{p.name}</h3>
-                  <p className={styles.shelfCardSub}>From {p.origin}</p>
+                  <p className={styles.shelfCardSub}>{p.size}</p>
                   <div className={styles.shelfCardFoot}>
                     <span className={`${styles.shelfCardPrice} num`}>{p.price}</span>
                     <span className={styles.shelfCardCta}>
