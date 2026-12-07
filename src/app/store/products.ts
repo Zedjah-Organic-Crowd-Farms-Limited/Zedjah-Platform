@@ -1,11 +1,10 @@
 export type ShopCategory = "oil-crops" | "roots-tubers-stems" | "herbs-spices" | "fruit";
 
-/* Only what a buyer needs: what it is, where it comes from, how much, and how big. */
+/* Only what a buyer needs: what it is, how big, and how much. Sizes are comma-separated g/kg options; prices are KES ranges within 200-5,000. */
 export type ShopProduct = {
   id: string;
   name: string;
   category: ShopCategory;
-  origin: string;
   size: string;
   price: string;
   grower: "zedjah" | "partner";
@@ -20,48 +19,54 @@ export const CATEGORY_LABELS: Record<ShopCategory, string> = {
   fruit: "Fruit",
 };
 
-const PRICE_SOON = "Price coming soon";
-
-/* Added without a price yet: origin is general until the owner confirms it. */
-function newItem(
+function item(
   id: string,
   name: string,
   category: ShopCategory,
   tone: ShopProduct["tone"],
-  image: string
+  size: string,
+  price: string,
+  grower: ShopProduct["grower"] = "partner"
 ): ShopProduct {
-  return { id, name, category, origin: "Kenya", size: "1 kg", price: PRICE_SOON, grower: "partner", tone, image };
+  return { id, name, category, size, price, grower, tone, image: `/images/product-${IMG[id] ?? id}.jpg` };
 }
+
+/* Image file names that differ from the product id. */
+const IMG: Record<string, string> = {
+  "hass-avocado": "hass-avocado",
+  "sweet-potato": "sweet-potatoes",
+  banana: "bananas",
+};
 
 export const PRODUCTS: ShopProduct[] = [
   /* ─── Oil crops ─── */
-  { id: "macadamia-nuts", name: "Macadamia nuts", category: "oil-crops", origin: "Murang'a", size: "500 g pouch", price: "KES 1,200", grower: "zedjah", tone: "deep", image: "/images/product-macadamia-nuts.jpg" },
-  { id: "hass-avocado", name: "Hass avocados", category: "oil-crops", origin: "Nyeri", size: "Crate of 12", price: "KES 540", grower: "partner", tone: "olive", image: "/images/product-hass-avocado.jpg" },
-  newItem("groundnuts", "Groundnuts", "oil-crops", "olive", "/images/product-groundnuts.jpg"),
+  item("macadamia-nuts", "Macadamia nuts", "oil-crops", "deep", "g, kg", "KES 200-5,000", "zedjah"),
+  item("hass-avocado", "Hass avocados", "oil-crops", "olive", "g, kg", "KES 200-5,000"),
+  item("groundnuts", "Groundnuts", "oil-crops", "olive", "g, kg", "KES 200-5,000"),
 
   /* ─── Roots, tubers and stems ─── */
-  { id: "sweet-potato", name: "Sweet potatoes", category: "roots-tubers-stems", origin: "Meru", size: "1 sack", price: "KES 1,000-5,000", grower: "partner", tone: "warm", image: "/images/product-sweet-potatoes.jpg" },
-  newItem("cassava", "Cassava", "roots-tubers-stems", "warm", "/images/product-cassava.jpg"),
-  newItem("yams", "Yams", "roots-tubers-stems", "warm", "/images/product-yams.jpg"),
-  newItem("arrowroot", "Arrowroot", "roots-tubers-stems", "warm", "/images/product-arrowroot.jpg"),
+  item("sweet-potato", "Sweet potatoes", "roots-tubers-stems", "warm", "g, kg", "KES 200-5,000"),
+  item("cassava", "Cassava", "roots-tubers-stems", "warm", "g, kg", "KES 200-5,000"),
+  item("yams", "Yams", "roots-tubers-stems", "warm", "g, kg", "KES 200-5,000"),
+  item("arrowroot", "Arrowroot", "roots-tubers-stems", "warm", "g, kg", "KES 200-5,000"),
 
   /* ─── Herbs and spices ─── */
-  newItem("rosemary", "Rosemary", "herbs-spices", "mint", "/images/product-rosemary.jpg"),
-  newItem("dill", "Dill", "herbs-spices", "mint", "/images/product-dill.jpg"),
-  newItem("sage", "Sage", "herbs-spices", "mint", "/images/product-sage.jpg"),
-  newItem("mint", "Mint", "herbs-spices", "mint", "/images/product-mint.jpg"),
-  newItem("cardamom", "Cardamom", "herbs-spices", "mint", "/images/product-cardamom.jpg"),
-  newItem("turmeric", "Turmeric", "herbs-spices", "warm", "/images/product-turmeric.jpg"),
-  newItem("ginger", "Ginger", "herbs-spices", "warm", "/images/product-ginger.jpg"),
-  newItem("black-pepper", "Black pepper", "herbs-spices", "deep", "/images/product-black-pepper.jpg"),
-  newItem("cloves", "Cloves", "herbs-spices", "deep", "/images/product-cloves.jpg"),
-  newItem("cumin", "Cumin", "herbs-spices", "cream", "/images/product-cumin.jpg"),
-  newItem("chilli", "Chilli", "herbs-spices", "deep", "/images/product-chilli.jpg"),
+  item("rosemary", "Rosemary", "herbs-spices", "mint", "g, kg", "KES 200-5,000"),
+  item("dill", "Dill", "herbs-spices", "mint", "g, kg", "KES 200-5,000"),
+  item("sage", "Sage", "herbs-spices", "mint", "g, kg", "KES 200-5,000"),
+  item("mint", "Mint", "herbs-spices", "mint", "g, kg", "KES 200-5,000"),
+  item("cardamom", "Cardamom", "herbs-spices", "mint", "g, kg", "KES 200-5,000"),
+  item("turmeric", "Turmeric", "herbs-spices", "warm", "g, kg", "KES 200-5,000"),
+  item("ginger", "Ginger", "herbs-spices", "warm", "g, kg", "KES 200-5,000"),
+  item("black-pepper", "Black pepper", "herbs-spices", "deep", "g, kg", "KES 200-5,000"),
+  item("cloves", "Cloves", "herbs-spices", "deep", "g, kg", "KES 200-5,000"),
+  item("cumin", "Cumin", "herbs-spices", "cream", "g, kg", "KES 200-5,000"),
+  item("chilli", "Chilli", "herbs-spices", "deep", "g, kg", "KES 200-5,000"),
 
   /* ─── Fruit ─── */
-  newItem("banana", "Bananas", "fruit", "cream", "/images/product-bananas.jpg"),
-  newItem("pomegranates", "Pomegranates", "fruit", "cream", "/images/product-pomegranates.jpg"),
-  newItem("oranges", "Oranges", "fruit", "cream", "/images/product-oranges.jpg"),
+  item("banana", "Bananas", "fruit", "cream", "g, kg", "KES 200-5,000"),
+  item("pomegranates", "Pomegranates", "fruit", "cream", "g, kg", "KES 200-5,000"),
+  item("oranges", "Oranges", "fruit", "cream", "g, kg", "KES 200-5,000"),
 ];
 
 export function findProduct(id: string) {
