@@ -166,7 +166,6 @@ export default function ShopCatalog({
                 </div>
                 <div className={styles.cardBody}>
                   <h3 className={styles.cardTitle}>{p.name}</h3>
-                  <p className={styles.cardSubtitle}>From {p.origin}</p>
                   <p className={styles.cardSize}>{p.size}</p>
                   <div className={styles.cardFoot}>
                     <span className={`${styles.cardPrice} num`}>{p.price}</span>
