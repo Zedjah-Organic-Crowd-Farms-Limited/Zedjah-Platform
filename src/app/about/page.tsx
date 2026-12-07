@@ -1,127 +1,122 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import {
-  Target,
-  Globe,
-  Leaf,
-  Users,
-  Lightbulb,
-  Eye,
-  Shield,
-  Coins,
-} from "lucide-react";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "Our Story",
   description:
-    "Learn about Zedjah Organic Crowd Farms — our mission, story, and the team transforming agriculture in East Africa.",
+    "How Zedjah Organic Crowd Farms started, who founded it, and what we are working toward.",
 };
 
-export default function AboutPage() {
+export default function OurStoryPage() {
   return (
     <>
-      {/* Page Hero */}
-      <section className={styles.pageHero} id="about-hero">
-        <div className="container">
-          <span className={styles.tag}>About Zedjah</span>
-          <h1 className={styles.pageTitle}>
-            Cultivating change,
-            <br />
-            one farm at a time
-          </h1>
-          <p className={styles.pageSubtitle}>
-            Zedjah organic crowd farms is a farm system Management company and organic food producing entity.
-          </p>
+      {/* Hero */}
+      <section className={styles.hero} id="story-hero">
+        <div className={styles.heroOverlay} />
+        <div className={`container ${styles.heroInner}`}>
+          <h1 className={styles.heroTitle}>A story rooted in Kenya.</h1>
+          <p className={styles.heroLead}>Where good farming creates good living.</p>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className={`section ${styles.missionSection}`} id="mission">
-        <div className="container">
-          <div className={styles.missionGrid}>
-            <div className={styles.missionCard}>
-              <span className={styles.missionIcon}>
-                <Target size={32} />
-              </span>
-              <h3>Our Mission</h3>
-              <p>
-                To be an agricultural organisation service provider with accountability, innovation, integrity and value for money attached to social economic values at the heart of agroecology.
-              </p>
-            </div>
-            <div className={styles.missionCard}>
-              <span className={styles.missionIcon}>
-                <Globe size={32} />
-              </span>
-              <h3>Our Vision</h3>
-              <p>
-                To be the leading farm management and organic food industry in the sustainable agriculture prioritising agroecology of the world we need to create.
-              </p>
-            </div>
+      {/* How it started */}
+      <section className={styles.origins} id="origins">
+        <div className={`container ${styles.originsInner}`}>
+          <h2 className={styles.sectionTitle}>How it started</h2>
+          <div className={styles.originsText}>
+            <p>
+              Zedjah began as a small relief project on hard ground. Families were short of food, so we set out to help.
+            </p>
+            <p>
+              Relief was never enough on its own. Farmers needed a way to earn from their land, so we grew into a farm management company and an organic food producer.
+            </p>
+            <p>
+              Today we work alongside farmers season after season. We train them, help them keep their money in order, and connect every harvest to a fair market.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Story */}
-      <section className={`section ${styles.storySection}`} id="story">
-        <div className="container">
-          <div className={styles.storyGrid}>
-            <div className={styles.storyImagePlaceholder}>
+      {/* Founder */}
+      <section className={styles.founder} id="founder">
+        <div className={`container ${styles.founderGrid}`}>
+          <div className={styles.founderText}>
+            <h2 className={styles.founderTitle}>
+              Youth-led. Organic-first. Proudly Kenyan.
+            </h2>
+            <div className={styles.founderCopy}>
+              <p>
+                Zedjah is brought to you by Zachariah Mwangi, the founder behind
+                our work, who is dedicated to empowering communities through
+                sustainable agriculture.
+              </p>
+              <p>
+                Driven by accountability, innovation, integrity and value for
+                money, we put people and agroecology at the heart of farming.
+              </p>
+              <p>
+                Together, we are creating greater value for farmers: guiding them
+                on the land, connecting them to markets, and sharing organic
+                produce with the communities we serve.
+              </p>
+            </div>
+            <a href="/contact" className="btn btn-primary" id="story-founder-cta">
+              Work with us
+            </a>
+          </div>
+          <figure className={styles.founderFigure}>
+            <div className={styles.founderPhoto}>
               <Image
-                src="/images/story-homestead.png"
-                alt="A beautiful organic farm homestead surrounded by lush crops"
-                width={800}
-                height={600}
+                src="/images/about-founder.jpg"
+                alt="Zachariah Mwangi, founder of Zedjah, smiling and holding daisies in front of a maize field"
+                fill
+                sizes="(max-width: 960px) 90vw, 520px"
+                style={{ objectFit: "cover", objectPosition: "50% 20%" }}
               />
             </div>
-            <div className={styles.storyText}>
-              <span className={styles.tag}>History</span>
-              <h2>Our Origins</h2>
-              <p>
-                Zedjah organic crowd farms was invented from a historic background of poverty and food insecurity - it was more of a relief and community empowerment project to improve community resilience. It thrives in the principles of Humanity, food security and sustainability having overcome the effects of conventional agriculture.
+            <figcaption className={styles.caption}>Zachariah Mwangi, Founder</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Mission and vision */}
+      <section className={styles.purpose} id="mission">
+        <div className="container">
+          <div className={styles.purposeGrid}>
+            <div className={styles.purposeItem}>
+              <h3 className={styles.purposeTitle}>Our mission</h3>
+              <p className={styles.purposeText}>
+                To be the agricultural partner you can count on.
+              </p>
+              <p className={styles.purposeSmall}>
+                We walk with farmers, and we work with honesty and fair value at the centre.
+              </p>
+            </div>
+            <div className={styles.purposeItem}>
+              <h3 className={styles.purposeTitle}>Our vision</h3>
+              <p className={styles.purposeText}>
+                Healthy soil, healthy people, and farmers who earn a good living.
+              </p>
+              <p className={styles.purposeSmall}>
+                We want farming in Kenya to feed communities and look after the land for the next generation.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-
-      {/* Values */}
-      <section className={`section`} id="values">
-        <div className="container">
-          <h2 className="section-heading">ZOC Core Values</h2>
-          <p className="section-subtitle">
-            These are the core values that govern Zedjah Organic Crowd Farms globally
-          </p>
-          <div className={styles.valuesGrid}>
-            {[
-              {
-                icon: <Eye size={28} />,
-                title: "Accountability",
-                desc: "Being transparent in every value chain through the engagement level.",
-              },
-              {
-                icon: <Lightbulb size={28} />,
-                title: "Innovation",
-                desc: "To remain steadfast at intuitive solution thinking to remain sustainable.",
-              },
-              {
-                icon: <Shield size={28} />,
-                title: "Integrity",
-                desc: "To accommodate humanity and orders of human rights in the peace of freedom and democracy.",
-              },
-              {
-                icon: <Coins size={28} />,
-                title: "Value For Money",
-                desc: "To assure and credit return on investment (ROI) reducing and sustaining risks for prospective Agri business.",
-              },
-            ].map((value) => (
-              <div key={value.title} className={styles.valueCard}>
-                <span className={styles.valueIcon}>{value.icon}</span>
-                <h4>{value.title}</h4>
-                <p>{value.desc}</p>
-              </div>
-            ))}
+      {/* Close */}
+      <section className={styles.close} id="story-cta">
+        <div className={`container ${styles.closeInner}`}>
+          <h2 className={styles.closeTitle}>Ready to grow with us?</h2>
+          <div className={styles.closeButtons}>
+            <a href="/contact" className="btn btn-primary" id="story-close-contact">
+              Get in touch
+            </a>
+            <a href="/services" className={`btn btn-ghost ${styles.closeGhost}`} id="story-close-services">
+              View services
+            </a>
           </div>
         </div>
       </section>
