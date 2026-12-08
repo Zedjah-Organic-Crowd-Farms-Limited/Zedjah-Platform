@@ -42,8 +42,8 @@ const SERVICES = [
     title: "Organic agriculture consultation services",
     slug: "organic-consultation",
     includes: ["Sustainable agriculture and organic farming", "Agri-ecology and agroforestry"],
-    image: "/images/service-organic-consultation.jpg",
-    alt: "An adviser talking with a farmer in the field, holding a plant",
+    image: "/images/service-organic-consultation-field.jpg",
+    alt: "Advisers consulting with a farmer among tall maize in the field",
     description:
       "Thinking of going organic or improving what you already do? We guide you step-by-step from certification to natural practices that work in your local conditions, so you can grow clean, chemical-free food with confidence.",
     rateLabel: "Sustainable farming practices",
@@ -54,9 +54,9 @@ const SERVICES = [
     tone: "deep",
     title: "Agribusiness consultation services",
     slug: "agribusiness",
-    includes: ["Digital Farm Produce Marketing", "Agritech Solutions"],
-    image: "/images/service-agribusiness.jpg",
-    alt: "A woman using a laptop in a green crop field",
+    includes: ["Digital Farm Produce Marketing", "Agri-tech Solutions"],
+    image: "/images/service-agribusiness-farmer-phone.jpg",
+    alt: "A smiling farmer using her phone in a green maize field",
     description:
       "Farming is business, and we help you treat it like one. We help you plan, budget, add value, and scale, turning your hard work in the field into real income and long-term growth.",
     rateLabel: "Agronomic and technical support, with a business plan and market research",
@@ -90,11 +90,11 @@ const SERVICES = [
     tone: "cream",
     title: "Organic farming inputs",
     slug: "organic-inputs",
-    includes: ["Bio Stimulants", "Bio Fertilizers", "Bio Pesticides"],
+    includes: ["Bio-Stimulants", "Bio-Fertilizers", "Bio-Pesticides"],
     image: "/images/service-organic-inputs.jpg",
     alt: "Mounds of compost on a harvested field",
     description:
-      "Get the right inputs you can trust. We supply genuine, eco-friendly bio stimulants, bio fertilizers, and bio pesticides that nourish your farm and protect your customers. No harmful chemicals, just pure growth.",
+      "Get the right inputs you can trust. We supply genuine, eco-friendly bio-stimulants, bio-fertilizers, and bio-pesticides that nourish your farm and protect your customers. No harmful chemicals, just pure growth.",
     rateLabel: "Custom packages and retainers",
   },
 ];
