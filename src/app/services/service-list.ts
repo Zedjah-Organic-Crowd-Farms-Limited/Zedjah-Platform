@@ -63,7 +63,7 @@ export const SERVICE_LIST: ServiceLookup[] = [
   {
     slug: "organic-inputs",
     title: "Organic farming inputs",
-    short: "Bio stimulants, bio fertilizers and bio pesticides.",
+    short: "Bio-stimulants, bio-fertilizers and bio-pesticides.",
     rateLabel: "Custom packages and retainers",
   },
 ];

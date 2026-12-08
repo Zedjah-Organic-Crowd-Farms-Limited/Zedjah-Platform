@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import styles from "./store.module.css";
 import ShopCatalog from "./ShopCatalog";
 import { PRODUCTS, CATEGORY_LABELS, type ShopCategory } from "./products";
@@ -51,12 +50,9 @@ export default function ShopPage() {
       {/* Close */}
       <section className={styles.close} id="shop-close">
         <div className={`container ${styles.closeInner}`}>
-          <h2 className={styles.closeTitle}>Order a basket, or list one.</h2>
+          <h2 className={styles.closeTitle}>Order a basket.</h2>
           <div className={styles.closeButtons}>
             <a href="/contact" className="btn btn-primary">Order from the shop</a>
-            <a href="/contact" className={`btn btn-ghost ${styles.closeGhost}`}>
-              List your harvest <ArrowRight size={16} />
-            </a>
           </div>
         </div>
       </section>
